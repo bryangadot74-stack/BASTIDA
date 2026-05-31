@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Whendel Bryan Bastida - Full Stack Web Developer specializing in modern web applications and digital experiences.">
+    <meta name="keywords" content="Full Stack Developer, Web Developer, React, PHP, Node.js, JavaScript, TypeScript">
+    <meta name="author" content="Whendel Bryan Bastida">
+    <meta property="og:title" content="Whendel Bryan Bastida | Full Stack Developer">
+    <meta property="og:description" content="Building Modern Web Applications, Scalable Systems, and Exceptional Digital Experiences.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#4F46E5">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <title>Whendel Bryan Bastida | Full Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<base target="_blank">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-outline" id="cursorOutline"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Loader Screen -->
+    <div class="loader-screen" id="loaderScreen">
+        <div class="loader-content">
+            <div class="loader-logo-container">
+                <img src="assets/images/logo.png" alt="WB Bastida" class="loader-logo" id="loaderLogo">
+            </div>
+            <div class="loader-progress-container">
+                <div class="loader-progress-bar" id="loaderProgressBar"></div>
+            </div>
+            <div class="loader-percentage" id="loaderPercentage">0%</div>
+            <div class="loader-status" id="loaderStatus">Initializing...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-logo">
+                <img src="assets/images/logo-removebg-preview.png" alt="WB" class="nav-logo-img">
+                <span class="nav-logo-text">Bastida</span>
+            </a>
+            <div class="nav-progress-bar" id="navProgressBar"></div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#hero" class="nav-link active" data-section="hero">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#experience" class="nav-link" data-section="experience">Experience</a></li>
+                <li><a href="#services" class="nav-link" data-section="services">Services</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="heroBg">
+            <canvas class="hero-particles" id="heroParticles"></canvas>
+            <div class="hero-gradient-overlay"></div>
+            <div class="hero-floating-shapes" id="heroFloatingShapes"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="hero-greeting" id="heroGreeting">Hi, I'm</div>
+                <h1 class="hero-name" id="heroName">
+                    <span class="hero-name-line">Whendel Bryan</span>
+                    <span class="hero-name-line hero-name-accent">Bastida</span>
+                </h1>
+                <div class="hero-typing" id="heroTyping">
+                    <span class="typing-text" id="typingText"></span>
+                    <span class="typing-cursor">|</span>
+                </div>
+                <p class="hero-description" id="heroDescription">
+                    Passionate developer focused on creating beautiful, scalable, and user-centric software solutions.
+                </p>
+                <div class="hero-buttons" id="heroButtons">
+                    <a href="#projects" class="btn btn-primary magnetic-btn">
+                        <span class="btn-text">View Projects</span>
+                        <span class="btn-icon"><i class="fas fa-arrow-right"></i></span>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary magnetic-btn">
+                        <span class="btn-text">Contact Me</span>
+                        <span class="btn-icon"><i class="fas fa-envelope"></i></span>
+                    </a>
+                </div>
+                <div class="hero-social" id="heroSocial">
+                    <a href="https://github.com" target="_blank" rel="noopener" class="social-link magnetic-btn" aria-label="GitHub">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="social-link magnetic-btn" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" class="social-link magnetic-btn" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="mailto:whendelgadot@gmail.com" class="social-link magnetic-btn" aria-label="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-container" id="heroImageContainer">
+                <div class="hero-image-wrapper" id="heroImageWrapper">
+                    <div class="hero-image-glow"></div>
+                    <img src="assets/images/GADOT.png" alt="Whendel Bryan Bastida" class="hero-image" id="heroImage">
+                    <div class="hero-image-ring"></div>
+                    <div class="hero-image-particles" id="heroImageParticles"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" id="heroScrollIndicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span class="scroll-text">Scroll to explore</span>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">About Me</span>
+                <h2 class="section-title">Who I <span class="text-gradient">Am</span></h2>
+                <p class="section-subtitle">Get to know the person behind the code</p>
+            </div>
+            <div class="about-content">
+                <div class="about-image-side" data-aos="fade-right">
+                    <div class="about-image-container">
+                        <div class="about-image-wrapper">
+                            <img src="assets/images/BASTIDA.png" alt="Whendel Bryan Bastida" class="about-image">
+                            <div class="about-image-overlay"></div>
+                            <div class="about-image-glow"></div>
+                        </div>
+                        <div class="about-floating-card about-card-1">
+                            <i class="fas fa-code"></i>
+                            <span>Clean Code</span>
+                        </div>
+                        <div class="about-floating-card about-card-2">
+                            <i class="fas fa-rocket"></i>
+                            <span>Fast Delivery</span>
+                        </div>
+                        <div class="about-floating-card about-card-3">
+                            <i class="fas fa-heart"></i>
+                            <span>Passionate</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text-side" data-aos="fade-left">
+                    <div class="about-bio">
+                        <p class="about-paragraph">
+                            A passionate <strong>Full Stack Web Developer</strong> dedicated to crafting innovative digital solutions through modern technologies, clean code, and exceptional user experiences.
+                        </p>
+                        <p class="about-paragraph">
+                            I specialize in building modern web applications that combine stunning design with powerful functionality. Every project I undertake is an opportunity to push boundaries and deliver something extraordinary.
+                        </p>
+                    </div>
+                    <div class="about-stats">
+                        <div class="stat-card" data-count="20">
+                            <div class="stat-icon"><i class="fas fa-project-diagram"></i></div>
+                            <div class="stat-number" id="statProjects">0</div>
+                            <div class="stat-label">Projects Completed</div>
+                        </div>
+                        <div class="stat-card" data-count="12">
+                            <div class="stat-icon"><i class="fas fa-layer-group"></i></div>
+                            <div class="stat-number" id="statTech">0</div>
+                            <div class="stat-label">Technologies Mastered</div>
+                        </div>
+                        <div class="stat-card" data-count="5">
+                            <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                            <div class="stat-number" id="statExp">0</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                        <div class="stat-card" data-count="30">
+                            <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                            <div class="stat-number" id="statClients">0</div>
+                            <div class="stat-label">Happy Clients</div>
+                        </div>
+                    </div>
+                    <div class="about-info">
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>whendelgadot@gmail.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0945198948</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Purok 9, Poblacion, Loreto, Agusan del Sur, Philippines</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">My Expertise</span>
+                <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
+                <p class="section-subtitle">Technologies I use to build amazing products</p>
+            </div>
+            <div class="skills-categories">
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="0">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-laptop-code"></i></div>
+                        <h3 class="skill-category-title">Frontend</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="HTML5" data-level="95">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-html5"></i> HTML5</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="CSS3" data-level="92">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-css3-alt"></i> CSS3</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="JavaScript" data-level="90">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-js"></i> JavaScript</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="TypeScript" data-level="85">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-code"></i> TypeScript</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="React" data-level="88">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-react"></i> React</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-server"></i></div>
+                        <h3 class="skill-category-title">Backend</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="PHP" data-level="90">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-php"></i> PHP</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="Node.js" data-level="85">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-node-js"></i> Node.js</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="Python" data-level="80">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-python"></i> Python</span>
+                                <span class="skill-percent">80%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-database"></i></div>
+                        <h3 class="skill-category-title">Databases</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="MySQL" data-level="88">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-database"></i> MySQL</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="PostgreSQL" data-level="82">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fas fa-database"></i> PostgreSQL</span>
+                                <span class="skill-percent">82%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+                    <div class="skill-category-header">
+                        <div class="skill-category-icon"><i class="fas fa-tools"></i></div>
+                        <h3 class="skill-category-title">Tools</h3>
+                    </div>
+                    <div class="skill-items">
+                        <div class="skill-item" data-skill="Git" data-level="90">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-git-alt"></i> Git</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="GitHub" data-level="92">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-github"></i> GitHub</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                        <div class="skill-item" data-skill="Microsoft Office" data-level="85">
+                            <div class="skill-info">
+                                <span class="skill-name"><i class="fab fa-microsoft"></i> Microsoft Office</span>
+                                <span class="skill-percent">85%</span>
+                            </div>
+                            <div class="skill-bar"><div class="skill-progress"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Portfolio</span>
+                <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+                <p class="section-subtitle">Some of my best work</p>
+            </div>
+            <div class="projects-filter" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="frontend">Frontend</button>
+                <button class="filter-btn" data-filter="backend">Backend</button>
+                <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+            </div>
+            <div class="projects-grid" id="projectsGrid">
+                <div class="project-card" data-category="fullstack" data-aos="fade-up" data-aos-delay="0">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Job Portal Platform" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Full Stack</span>
+                            <h3 class="project-title">Job Portal Platform</h3>
+                            <p class="project-description">A comprehensive job portal with company dashboards, applicant tracking, and real-time notifications.</p>
+                            <div class="project-tech">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>JavaScript</span>
+                                <span>HTML5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="frontend" data-aos="fade-up" data-aos-delay="100">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=800&q=80" alt="E-Commerce Dashboard" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Frontend</span>
+                            <h3 class="project-title">E-Commerce Dashboard</h3>
+                            <p class="project-description">Modern e-commerce admin dashboard with real-time analytics and inventory management.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>TypeScript</span>
+                                <span>CSS3</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="backend" data-aos="fade-up" data-aos-delay="200">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="REST API Service" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Backend</span>
+                            <h3 class="project-title">REST API Service</h3>
+                            <p class="project-description">Scalable RESTful API with authentication, rate limiting, and comprehensive documentation.</p>
+                            <div class="project-tech">
+                                <span>Node.js</span>
+                                <span>PostgreSQL</span>
+                                <span>Express</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="fullstack" data-aos="fade-up" data-aos-delay="300">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1540350394557-8d14678e7f91?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1540350394557-8d14678e7f91?auto=format&fit=crop&w=800&q=80" alt="Task Management App" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1540350394557-8d14678e7f91?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Full Stack</span>
+                            <h3 class="project-title">Task Management App</h3>
+                            <p class="project-description">Collaborative task management with real-time updates, drag-and-drop, and team workspaces.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>Node.js</span>
+                                <span>MongoDB</span>
+                                <span>Socket.io</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="frontend" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Analytics Dashboard" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Frontend</span>
+                            <h3 class="project-title">Analytics Dashboard</h3>
+                            <p class="project-description">Data visualization dashboard with interactive charts, filters, and export capabilities.</p>
+                            <div class="project-tech">
+                                <span>React</span>
+                                <span>D3.js</span>
+                                <span>TypeScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-category="backend" data-aos="fade-up" data-aos-delay="500">
+                    <div class="project-card-inner">
+                        <div class="project-image-container">
+                            <a href="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&w=1200&q=80" title="View Full Image" style="display: block; width: 100%; height: 100%;">
+                                <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&w=800&q=80" alt="Chat Service API" class="project-image" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                            </a>
+                            <div class="project-overlay">
+                                <div class="project-links">
+                                    <a href="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?auto=format&fit=crop&w=1200&q=80" class="project-link" aria-label="View Project Image"><i class="fas fa-eye"></i></a>
+                                    <a href="#" class="project-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <span class="project-category">Backend</span>
+                            <h3 class="project-title">Chat Service API</h3>
+                            <p class="project-description">Real-time messaging backend with WebSocket support, message encryption, and media handling.</p>
+                            <div class="project-tech">
+                                <span>Node.js</span>
+                                <span>Redis</span>
+                                <span>PostgreSQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Journey</span>
+                <h2 class="section-title">My <span class="text-gradient">Experience</span></h2>
+                <p class="section-subtitle">Education, certifications, and career milestones</p>
+            </div>
+            <div class="timeline-container">
+                <div class="timeline-line" id="timelineLine"></div>
+                <div class="timeline-items">
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2021 - Present</div>
+                            <h3 class="timeline-title">Full Stack Web Developer</h3>
+                            <p class="timeline-description">Building modern web applications, scalable systems, and exceptional digital experiences for clients worldwide.</p>
+                            <div class="timeline-tags">
+                                <span>Freelance</span>
+                                <span>Remote</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2020 - 2021</div>
+                            <h3 class="timeline-title">Web Development Certification</h3>
+                            <p class="timeline-description">Completed comprehensive web development certification covering modern frontend and backend technologies.</p>
+                            <div class="timeline-tags">
+                                <span>Certification</span>
+                                <span>Full Stack</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2019 - 2020</div>
+                            <h3 class="timeline-title">Computer Science Studies</h3>
+                            <p class="timeline-description">Studied computer science fundamentals, algorithms, data structures, and software engineering principles.</p>
+                            <div class="timeline-tags">
+                                <span>Education</span>
+                                <span>Foundation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-item" data-aos="fade-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-date">2018</div>
+                            <h3 class="timeline-title">First Line of Code</h3>
+                            <p class="timeline-description">Started the development journey with HTML and CSS, igniting a passion for creating digital experiences.</p>
+                            <div class="timeline-tags">
+                                <span>Beginning</span>
+                                <span>Passion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">What I Do</span>
+                <h2 class="section-title">My <span class="text-gradient">Services</span></h2>
+                <p class="section-subtitle">Premium solutions for your digital needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="service-icon"><i class="fas fa-globe"></i></div>
+                    <h3 class="service-title">Web Development</h3>
+                    <p class="service-description">Custom websites built with modern technologies, responsive design, and optimal performance.</p>
+                    <div class="service-glow"></div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="service-title">Full Stack Development</h3>
+                    <p class="service-description">End-to-end application development from database design to user interface implementation.</p>
+                    <div class="service-glow"></div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="service-icon"><i class="fas fa-database"></i></div>
+                    <h3 class="service-title">Database Design</h3>
+                    <p class="service-description">Efficient database architecture, optimization, and management for scalable applications.</p>
+                    <div class="service-glow"></div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="service-icon"><i class="fas fa-plug"></i></div>
+                    <h3 class="service-title">API Development</h3>
+                    <p class="service-description">RESTful and GraphQL APIs with authentication, documentation, and scalable architecture.</p>
+                    <div class="service-glow"></div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="service-title">UI/UX Implementation</h3>
+                    <p class="service-description">Pixel-perfect implementation of designs with smooth animations and intuitive interactions.</p>
+                    <div class="service-glow"></div>
+                </div>
+                <div class="service-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                    <h3 class="service-title">System Development</h3>
+                    <p class="service-description">Custom business systems, automation tools, and workflow optimization solutions.</p>
+                    <div class="service-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-tag">Get In Touch</span>
+                <h2 class="section-title">Let's Work <span class="text-gradient">Together</span></h2>
+                <p class="section-subtitle">Have a project in mind? Let's create something amazing.</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info-side" data-aos="fade-right">
+                    <div class="contact-info-card">
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-envelope"></i></div>
+                            <div class="contact-info-text">
+                                <h4>Email</h4>
+                                <a href="mailto:whendelgadot@gmail.com">whendelgadot@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-info-text">
+                                <h4>Phone</h4>
+                                <a href="tel:0945198948">0945198948</a>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-info-text">
+                                <h4>Location</h4>
+                                <span>Purok 9, Poblacion, Loreto, Agusan del Sur, Philippines</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <h4>Follow Me</h4>
+                        <div class="contact-social-links">
+                            <a href="https://github.com" target="_blank" rel="noopener" class="contact-social-link magnetic-btn" aria-label="GitHub">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-social-link magnetic-btn" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" rel="noopener" class="contact-social-link magnetic-btn" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="mailto:whendelgadot@gmail.com" class="contact-social-link magnetic-btn" aria-label="Email">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-side" data-aos="fade-left">
+                    <form class="contact-form" id="contactForm" novalidate>
+                        <div class="form-group">
+                            <input type="text" id="formName" name="name" class="form-input" placeholder=" " required>
+                            <label for="formName" class="form-label">Your Name</label>
+                            <i class="fas fa-user form-icon"></i>
+                            <span class="form-error" id="nameError">Please enter your name</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="formEmail" name="email" class="form-input" placeholder=" " required>
+                            <label for="formEmail" class="form-label">Your Email</label>
+                            <i class="fas fa-envelope form-icon"></i>
+                            <span class="form-error" id="emailError">Please enter a valid email</span>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="formSubject" name="subject" class="form-input" placeholder=" " required>
+                            <label for="formSubject" class="form-label">Subject</label>
+                            <i class="fas fa-tag form-icon"></i>
+                            <span class="form-error" id="subjectError">Please enter a subject</span>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="formMessage" name="message" class="form-input form-textarea" placeholder=" " required></textarea>
+                            <label for="formMessage" class="form-label">Your Message</label>
+                            <i class="fas fa-comment form-icon"></i>
+                            <span class="form-error" id="messageError">Please enter your message</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full magnetic-btn" id="submitBtn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
+                            <div class="btn-loader" id="btnLoader">
+                                <div class="btn-loader-spinner"></div>
+                            </div>
+                        </button>
+                        <div class="form-success" id="formSuccess">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Message sent successfully!</span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="assets/images/logo-removebg-preview.png" alt="WB" class="footer-logo">
+                    <p class="footer-tagline">Building Modern Web Applications, Scalable Systems, and Exceptional Digital Experiences.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-links-group">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#hero">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-group">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#services">Web Development</a></li>
+                            <li><a href="#services">Full Stack</a></li>
+                            <li><a href="#services">API Development</a></li>
+                            <li><a href="#services">Database Design</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-links-group">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><a href="mailto:whendelgadot@gmail.com">whendelgadot@gmail.com</a></li>
+                            <li><a href="tel:0945198948">0945198948</a></li>
+                            <li><span>Loreto, Agusan del Sur, Philippines</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-social">
+                    <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="mailto:whendelgadot@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p class="footer-copyright">
+                    &copy; <span id="currentYear">2024</span> Whendel Bryan Bastida. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
